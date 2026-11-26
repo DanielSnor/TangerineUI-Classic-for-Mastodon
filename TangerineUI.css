@@ -10770,6 +10770,29 @@ a:is(.active,
         color: var(--color-accent);
 }
 
+/* The menu's minimize and expand button draws like the column header's page
+   controls, the Home settings button: bare at rest, tinted on hover and focus,
+   a stronger tint while pressed, the glyph in the text colour and in the accent
+   from hover on. The same exclusion chain as above, for the same reason. */
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]) {
+    background-color: transparent;
+    border-color: transparent;
+    transition: background-color .2s;
+}
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]):hover:not(:active):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-expanded="true"]),
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]):focus-visible {
+    background-color: var(--color-accent-bg);
+}
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]):active {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-content-bg) 75%);
+}
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]) [class*="_button__icon"] {
+    color: var(--color-content-fg);
+}
+.app-body :is([class*="_navigation_panel_header__logoLockupWrapper"] > [class*="_button__base"], [class*="_navigation_panel_collapsed__expandButton"]):is(:hover, :focus-visible, :active) [class*="_button__icon"] {
+    color: var(--color-accent);
+}
+
 /* The Edit Profile camera buttons are menu triggers too, but they sit on the
    photo, where a bare accent glyph disappears: give them the solid neutral
    look of the on-media pills. */
