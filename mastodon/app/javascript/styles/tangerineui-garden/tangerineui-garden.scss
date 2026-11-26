@@ -1501,11 +1501,17 @@ body.app-body  {
 .app-body a[href="/home"][aria-current="page"] [class*="_navigation_link__icon"] {
     background-image: var(--icon-home-accent-active);
 }
-.app-body :is(a[href="/explore"], a[href="/search"]) [class*="_navigation_link__icon"] {
+.app-body a[href="/explore"] [class*="_navigation_link__icon"] {
     background-image: var(--icon-explore-accent);
 }
-.app-body :is(a[href="/explore"], a[href="/search"])[aria-current="page"] [class*="_navigation_link__icon"] {
+.app-body a[href="/explore"][aria-current="page"] [class*="_navigation_link__icon"] {
     background-image: var(--icon-explore-accent-active);
+}
+.app-body a[href="/search"] [class*="_navigation_link__icon"] {
+    background-image: var(--icon-search-column-link-accent);
+}
+.app-body a[href="/search"][aria-current="page"] [class*="_navigation_link__icon"] {
+    background-image: var(--icon-search-column-link-accent-active);
 }
 .app-body a[href^="/public/"] [class*="_navigation_link__icon"] {
     background-image: var(--icon-globe-accent);
@@ -1749,6 +1755,176 @@ body.app-body  {
             overflow-y: auto;
             border-bottom-style: solid;
             border-radius: var(--radius-6);
+        }
+    }
+}
+/* EXPERIMENT (step 1 of the 4.x-style layout on 5.0's new navigation): the
+   account button, New Post, the composer and the footer links sit in the
+   right column again, as in 3.0.0c6; the rest of the menu stays on the left.
+   The new navigation has no right column to put them in and no account card,
+   only the avatar, so they are shown there by anchor positioning: lined up
+   with the content column's right edge (16px off it, at most 288px wide), the
+   avatar at the top, New Post 12px under it and the composer 12px under that.
+   The composer is rendered before the content column, so it hangs from New
+   Post: 292px left of its left edge, which puts its right edge on the
+   column's. Expanded menu only, wider
+   than 1175px, and only where anchors work; the collapsed menu and everywhere
+   else keep Mastodon's own places. */
+@supports (anchor-name: --a) {
+    @media (min-width: 1176px) {
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] {
+            --tng-left: calc(anchor(--tng-main right) + 16px);
+            --tng-right: max(16px, calc(anchor(--tng-main right) - 304px));
+            /* Mastodon isolates the sidebar into its own stacking context;
+               once it scrolls, Safari paints fixed children inside its clip. */
+            isolation: auto;
+        }
+        /* Search on top, across the column, then the avatar; both leave the icon row.
+           Opening the search replaces the whole row with the field, so the
+           field takes the same place, across the column, and the same anchor
+           name, which New Post hangs from. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) {
+            anchor-name: --tng-search;
+            position: fixed;
+            top: 20px;
+            left: var(--tng-left);
+            right: var(--tng-right);
+        }
+        /* The closed search is only an icon button; dress it as the field it
+           opens into, label included (Mastodon keeps it for screen readers). */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) [class*="_navigation_link__linkMini"] {
+            width: 100%;
+            height: 40px;
+            box-sizing: border-box;
+            justify-content: flex-start;
+            gap: 8px;
+            padding-inline: 12px;
+            border: 1px solid var(--color-accent-lines);
+            border-radius: 8px;
+            background-color: var(--color-accent-bg);
+            color: var(--color-accent);
+            font-weight: 500;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) .sr-only {
+            position: static;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            clip: auto;
+            clip-path: none;
+            white-space: nowrap;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) .sr-only::after {
+            content: "…";
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:last-child {
+            anchor-name: --tng-avatar;
+            position: fixed;
+            top: calc(anchor(--tng-search bottom) + 12px);
+            left: var(--tng-left);
+        }
+        /* What stays of the icon row (Home, Messages, Notifications) is dressed
+           as the menu's ordinary rows again: stacked, icon and label, label
+           shown (Mastodon keeps it for screen readers). */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:not(:nth-child(2), :last-child) [class*="_navigation_link__linkMini"] {
+            justify-content: flex-start;
+            column-gap: var(--space-2, 8px);
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:not(:nth-child(2), :last-child) .sr-only {
+            position: static;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            clip: auto;
+            clip-path: none;
+            white-space: nowrap;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] > .search {
+            anchor-name: --tng-avatar;
+            position: fixed;
+            top: 20px;
+            left: var(--tng-left);
+            right: var(--tng-right);
+            margin: 0;
+        }
+        .app-body.layout-single-column:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] > .search.active) [class*="_navigation_panel_header__newPostButton"] {
+            visibility: hidden;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__newPostButton"] {
+            anchor-name: --tng-newpost;
+            position: fixed;
+            top: calc(anchor(--tng-avatar bottom) + 12px);
+            left: var(--tng-left);
+            width: auto;
+            margin: 0;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] footer[class*="_feat_navigation_panel__footer"] {
+            position: fixed;
+            top: auto;
+            bottom: 16px;
+            left: var(--tng-left);
+            right: 16px;
+            flex: none;
+            padding: 0;
+            background: none;
+        }
+        .app-body.layout-single-column:has(nav:is([class*="_feat_navigation_panel__root"][data-mode="static"], [class*="_feat_navigation_panel_collapsed__root"])) [class*="_feat_compose_trigger__composer"][data-fullscreen="false"] {
+            position: fixed;
+            top: calc(anchor(--tng-newpost bottom) + 12px);
+            left: min(calc(anchor(--tng-newpost left) - 292px), calc(100vw - 596px));
+            right: auto;
+            bottom: auto;
+            transform: none;
+            width: 580px;
+            max-width: 580px;
+            max-height: calc(100vh - 300px);
+            overflow-y: auto;
+        }
+        .app-body.layout-single-column:has(nav:is([class*="_feat_navigation_panel__root"][data-mode="static"], [class*="_feat_navigation_panel_collapsed__root"])) [class*="_feat_compose_trigger__modalBackground"]:not([class*="_feat_compose_trigger__isMobile"]) {
+            background-color: transparent;
+            pointer-events: none;
+        }
+        /* The collapsed menu: the same split. Search, the avatar and New Post
+           (a round button here) go to the right column; the navigation icons
+           stay on the left. The search link is the page's, not the inline
+           field, so it stays a small icon. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] {
+            --tng-left: calc(anchor(--tng-main right) + 16px);
+            --tng-right: max(16px, calc(anchor(--tng-main right) - 304px));
+            isolation: auto;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(2) {
+            anchor-name: --tng-search;
+            position: fixed;
+            top: 20px;
+            left: var(--tng-left);
+            width: 40px;
+            padding: 0;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) {
+            anchor-name: --tng-avatar;
+            position: fixed;
+            top: calc(anchor(--tng-search bottom) + 12px);
+            left: var(--tng-left);
+            padding: 0;
+            border: 0;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) {
+            anchor-name: --tng-newpost;
+            position: fixed;
+            top: calc(anchor(--tng-avatar bottom) + 12px);
+            left: var(--tng-left);
+            padding: 0;
+            border: 0;
         }
     }
 }
@@ -10237,11 +10413,12 @@ a:is(.active,
     border-width: 2px;
 }
 /* 5.0 opens the composer as a centred dialog over a dimmed page. The dimming
-   is the ::before of the trigger root, filled with --color-bg-overlay, which
-   the theme maps to the content background for the sheets and menus that use
-   the token as a surface, so the page vanished behind a white sheet. Give the
-   backdrop Mastodon's own 50% black back. */
-.app-body [class*="_feat_compose_trigger__showing"][data-fullscreen="false"]::before {
+   is an element of its own, filled with --color-bg-overlay, which the theme
+   maps to the content background for the sheets and menus that use the token
+   as a surface, so the page vanished behind a white sheet. Give the backdrop
+   Mastodon's own 50% black back; the full-screen composer on a phone keeps
+   its solid page-coloured backdrop. */
+[class*="_feat_compose_trigger__modalBackground"]:not([class*="_feat_compose_trigger__isMobile"]) {
     background-color: rgb(0 0 0 / .5);
 }
 /* Mastodon keeps `border-bottom: none` from when the composer was docked at
