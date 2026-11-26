@@ -1847,15 +1847,24 @@ body.app-body  {
             width: var(--tng-avatar-size);
             height: var(--tng-avatar-size);
         }
-        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:last-child .account__avatar {
+        /* Only the avatar on the button: the account menu is a descendant of
+           this item too, and has an avatar of its own that stays as it is. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:last-child [class*="_navigation_link__linkMini"] .account__avatar {
             width: var(--tng-avatar-size) !important;
             height: var(--tng-avatar-size) !important;
         }
         /* What stays of the icon row (Home, Messages, Notifications) is dressed
            as the menu's ordinary rows again: stacked, icon and label, label
            shown (Mastodon keeps it for screen readers). */
+        /* The three rows are followed by the menu's list like any other rows;
+           Mastodon's space under the icon row and under the header was for the
+           icons and the full-width button that are gone. */
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] {
             min-height: 108px;
+            margin-block-end: 0;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] {
+            margin-bottom: 0;
         }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] {
             flex-direction: column;
@@ -1923,6 +1932,17 @@ body.app-body  {
             background-color: transparent;
             pointer-events: none;
         }
+        /* The avatar picture has a thin dark frame in its pixels, which a round
+           crop leaves as a dot in the middle of each side. Both avatars are
+           shown a little larger than their circle, so the frame falls outside. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:last-child [class*="_navigation_link__linkMini"] .account__avatar,
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar {
+            overflow: hidden;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:last-child [class*="_navigation_link__linkMini"] .account__avatar img,
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar img {
+            transform: scale(1.04);
+        }
         /* The account menu opens over the right column: same left edge and
            width as the column, from just under the avatar down. It is a
            popover placed by script with inline styles, hence the !important. */
@@ -1969,6 +1989,24 @@ body.app-body  {
             padding: 0;
             border: 0;
         }
+        /* The avatar as big as the round New Post button, 40px, and without a
+           button of its own around it. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"],
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+            width: 40px;
+            min-height: 0;
+            height: 40px;
+            padding: 0;
+            background-color: transparent;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__icon"] {
+            width: 40px;
+            height: 40px;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar {
+            width: 40px !important;
+            height: 40px !important;
+        }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) {
             anchor-name: --tng-newpost;
             position: fixed;
@@ -1976,6 +2014,25 @@ body.app-body  {
             left: var(--tng-left);
             padding: 0;
             border: 0;
+        }
+        /* Mastodon gives the item after a bordered one extra space above it, to
+           open a group. The two bordered items before Explore (the avatar and
+           New Post) have left the column, so that space would stand alone
+           between the bell and Explore. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) + li {
+            padding-top: 0;
+        }
+        /* Tooltips of the collapsed menu open to the right of the icon. On the
+           left column that is over the content, so they are moved to its left
+           instead: by their own width plus the button's (48px, 32px for the
+           expand button) and a gap of 8px. They are placed by script with an
+           inline transform, so the independent `translate` property does it.
+           The right column's items keep their tooltips on the right. */
+        .app-body:has(nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:not(:nth-child(2), :nth-child(5), :nth-child(6)):is(:hover, :focus-within)) [class*="_comp_tooltip__tooltip"] {
+            translate: calc(-100% - 64px) 0;
+        }
+        .app-body:has(nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__expandButton"]:is(:hover, :focus-visible)) [class*="_comp_tooltip__tooltip"] {
+            translate: calc(-100% - 48px) 0;
         }
     }
 }
