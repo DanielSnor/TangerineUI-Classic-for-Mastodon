@@ -1886,6 +1886,21 @@ body.app-body  {
             clip-path: none;
             white-space: nowrap;
         }
+        /* Home, Notifications, Messages, in that order, as in c6; Mastodon has
+           Messages first. Negative, so the rest of the collapsed list, which
+           has none, stays after them. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(1),
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(1) {
+            order: -3;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(4),
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(4) {
+            order: -2;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(3),
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(3) {
+            order: -1;
+        }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] > .search {
             anchor-name: --tng-search;
             position: fixed;
