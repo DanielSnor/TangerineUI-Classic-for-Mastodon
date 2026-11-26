@@ -1543,221 +1543,6 @@ body.app-body  {
 .app-body a[href="/bookmarks"][aria-current="page"] [class*="_navigation_link__icon"] {
     background-image: var(--icon-bookmark-column-link-accent-active);
 }
-/* 5.0's left nav parks Notifications / Messages / Saved at the very bottom as a
-   three-up grid of stacked icon tiles, with the compose button above them. The
-   classic arrangement reads as one continuous list, so: lay the three out as
-   ordinary rows, move them ahead of the compose button, let the whole block
-   follow the main list instead of hugging the viewport bottom, and pin only the
-   account card and the meta footer down there. It all stays inside the nav's own
-   flex column — .list and .footer are siblings (the JSX wraps them in a fragment,
-   which emits no element), so nothing needs reparenting. */
-.app-body [class*="_navigation_panel__footerNav"] {
-    grid-template-columns: 1fr;
-    order: 1;
-}
-/* stacked tile -> ordinary nav row, matching the links in the list above
-   (.linkStacked turns the column, strips the inline padding and switches to the
-   monospace micro type; undo all three) */
-.app-body [class*="_navigation_link__linkStacked"] {
-    flex-direction: row;
-    row-gap: 0;
-    column-gap: var(--space-2);
-    padding-inline: var(--space-2);
-    min-height: 36px;
-    font-family: var(--font-body);
-    font-size: var(--fs-sm);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--ls-normal);
-}
-.app-body [class*="_navigation_link__linkStacked"] [class*="_navigation_link__label"] {
-    text-align: start;
-}
-/* the unread badge is absolutely placed for the tile layout */
-.app-body [class*="_navigation_link__linkStacked"] [class*="_navigation_link__badge"] {
-    position: static;
-}
-/* exact class, not a substring: "__footer" is also a prefix of "__footerNav".
-   padding-inline matches .list's own margin-inline so both line up. */
-.app-body ._navigation_panel__footer {
-    justify-content: flex-start;
-    padding-inline: var(--space-4);
-}
-.app-body [class*="_navigation_panel__newPostButton"] {
-    order: 2;
-    margin-bottom: 0;
-}
-.app-body [class*="_account_card_and_menu__root"] {
-    order: 3;
-    margin-top: auto;
-}
-.app-body ._navigation_panel__footer [class*="_footer_links__root"] {
-    order: 4;
-}
-/* 4.x has Notifications straight after the first links, but 5.0 keeps it in the
-   footer with Messages and Saved, so it cannot reach the main list by order
-   alone. On the desktop sidebar of a signed-in user, dissolve .list, .footer
-   and .footerNav so every row is an item of the nav's own flex column, then
-   order the rows: first links, Notifications, sections, Messages and Saved,
-   New Post, account card, meta footer. Dissolving .footer costs its stickiness
-   and its padding, so the rows take the inset back and the account card sticks
-   by itself. The slide-out menu and the mobile bar keep their own layout.
-   Technique from Tangerine Neue. */
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) > :is(ul[class*="_navigation_panel__list"], footer[class*="_navigation_panel__footer"]),
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) ul[class*="_navigation_panel__footerNav"] {
-    display: contents;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) > footer::before {
-    display: none;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) > :last-child {
-    order: 99;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) :is(ul[class*="_navigation_panel__list"], ul[class*="_navigation_panel__footerNav"]) > li {
-    margin-inline: var(--space-4);
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) ul[class*="_navigation_panel__list"] > li {
-    order: 1;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) li:has(> a[href="/notifications"]) {
-    order: 2;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) ul[class*="_navigation_panel__list"] > li[class*="_list_section__root"] {
-    order: 3;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) ul[class*="_navigation_panel__footerNav"] > li:not(:has(> a[href="/notifications"])) {
-    order: 4;
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_navigation_panel__newPostButton"] {
-    order: 5;
-    margin-inline: calc(var(--space-4) - var(--space-1)) var(--space-4);
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_account_card_and_menu__root"] {
-    order: 6;
-    position: sticky;
-    bottom: var(--space-6);
-    box-sizing: border-box;
-    width: calc(100% - 2 * var(--space-4));
-    min-width: 0;
-    margin-inline: var(--space-4);
-    margin-bottom: var(--space-6);
-    background-color: var(--color-bg);
-    box-shadow: 0 var(--space-6) 0 0 var(--color-bg);
-}
-.app-body nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_footer_links__root"] {
-    order: 7;
-    margin-inline: var(--space-4);
-    margin-bottom: var(--space-6);
-}
-/* 4.x keeps the account and the compose button in the right column, under
-   search. 5.0 renders both in the sidebar, and CSS cannot move them into
-   another container, but anchor positioning can show them there. They line
-   up with the right column through the content column's right edge, which
-   every view has (Explore and search results hide the sidebar search), and
-   take the right column's width: its 16px inset, at most 288px wide. Below
-   the search field where there is one, at the top of the column where there
-   is not. An element can only anchor to something earlier in the document
-   and the card comes after New Post, so the card gets a fixed height and New
-   Post sits that far further down. While the search menu is open both step
-   aside, or they would peek out between the field and the menu. The advanced
-   UI does the same in its search column, lined up through the column's own
-   edges and padding, as Explore hides the field there too. Only where the right column is
-   shown — wider than 1175px — and only where the browser knows anchors;
-   everywhere else both stay in the sidebar. */
-@supports (anchor-name: --a) {
-    @media (min-width: 1176px) {
-        .layout-single-column [class*="_comp_columns_area__main"] {
-            anchor-name: --tng-main;
-        }
-        .layout-multiple-columns [class*="_styles_multi_column__discoveryColumn"] {
-            anchor-name: --tng-discovery;
-        }
-        .layout-single-column [class*="_comp_columns_area__discoveryWrapper"] .search,
-        .layout-multiple-columns [class*="_styles_multi_column__discoveryColumn"] .search {
-            anchor-name: --tng-search;
-        }
-        /* The card and New Post still belong to the sidebar's stacking
-           context, and the right column (sticky, same z-index, later in the
-           document) lies over them and takes their clicks. Lift the sidebar
-           above it; the search menu is above nothing of ours, as both step
-           aside while it is open. */
-        .app-body.layout-single-column [class*="_comp_columns_area__navigationWrapper"]:has(nav[data-mode="static"] ul[class*="_navigation_panel__footerNav"]),
-        .app-body.layout-multiple-columns [class*="_styles_multi_column__navigationWrapper"]:has(nav[data-mode="static"] ul[class*="_navigation_panel__footerNav"]) {
-            z-index: 2;
-        }
-        .app-body:is(.layout-single-column, .layout-multiple-columns) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) {
-            --tng-card-height: 52px;
-            --tng-top: 20px;
-            --tng-left: calc(anchor(--tng-main right) + 16px);
-            --tng-right: max(16px, calc(anchor(--tng-main right) - 304px));
-            /* Mastodon isolates the sidebar into its own stacking context.
-               Once its lists overflow it becomes a live scroller, and Safari
-               then paints our fixed children inside the scroller's clip, out
-               of sight on the right. Without the isolation they escape it. */
-            isolation: auto;
-        }
-        .app-body.layout-multiple-columns nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) {
-            --tng-top: calc(anchor(--tng-discovery top) + 20px);
-            --tng-left: calc(anchor(--tng-discovery left) + 16px);
-            --tng-right: calc(anchor(--tng-discovery right) + 16px);
-        }
-        .app-body.layout-single-column:has([class*="_comp_columns_area__discoveryWrapper"] .search) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]),
-        .app-body.layout-multiple-columns:has([class*="_styles_multi_column__discoveryColumn"] .search) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) {
-            --tng-top: calc(anchor(--tng-search bottom) + 12px);
-        }
-        .app-body:is(.layout-single-column, .layout-multiple-columns) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_account_card_and_menu__root"] {
-            position: fixed;
-            top: var(--tng-top);
-            left: var(--tng-left);
-            right: var(--tng-right);
-            width: auto;
-            height: var(--tng-card-height);
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            margin: 0;
-            box-shadow: none;
-        }
-        /* The card keeps its fixed height, so a long name stays on one line */
-        .app-body:is(.layout-single-column, .layout-multiple-columns) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_account_card_and_menu__root"] :is([class*="_comp_lockup__title"], [class*="_comp_lockup__subtitle"]) {
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-        .app-body:is(.layout-single-column, .layout-multiple-columns) nav[class*="_navigation_panel__root"][data-mode="static"]:has(ul[class*="_navigation_panel__footerNav"]) [class*="_navigation_panel__newPostButton"] {
-            position: fixed;
-            top: calc(var(--tng-top) + var(--tng-card-height) + 12px);
-            left: var(--tng-left);
-            margin: 0;
-            padding: 0;
-        }
-        .app-body.layout-single-column:has([class*="_comp_columns_area__discoveryWrapper"] .search.active) :is([class*="_account_card_and_menu__root"], [class*="_navigation_panel__newPostButton"]),
-        .app-body.layout-multiple-columns:has([class*="_styles_multi_column__discoveryColumn"] .search.active) :is([class*="_account_card_and_menu__root"], [class*="_navigation_panel__newPostButton"]) {
-            visibility: hidden;
-        }
-        /* EXPERIMENT: the composer opens in the right column, under New Post,
-           instead of docked at the bottom of the content column. 5.0 renders
-           it before the content column and the right column, so it cannot
-           anchor to them; the card and New Post come earlier, so it hangs from
-           those: its top 12px under New Post, its right edge on the card's. */
-        .app-body.layout-single-column [class*="_account_card_and_menu__root"] {
-            anchor-name: --tng-card;
-        }
-        .app-body.layout-single-column [class*="_navigation_panel__newPostButton"] {
-            anchor-name: --tng-newpost;
-        }
-        .app-body.layout-single-column:has(nav[data-mode="static"] ul[class*="_navigation_panel__footerNav"]) [class*="_feat_compose_trigger__root"][data-fullscreen="false"] [class*="_feat_compose_trigger__composer"] {
-            position: fixed;
-            top: calc(anchor(--tng-newpost bottom) + 12px);
-            right: anchor(--tng-card right);
-            bottom: auto;
-            width: min(580px, calc(100vw - 32px));
-            max-height: calc(100vh - 300px);
-            overflow-y: auto;
-            border-bottom-style: solid;
-            border-radius: var(--radius-6);
-        }
-    }
-}
 /* EXPERIMENT (step 1 of the 4.x-style layout on 5.0's new navigation): the
    account button, New Post, the composer and the footer links sit in the
    right column again, as in 3.0.0c6; the rest of the menu stays on the left.
@@ -1773,6 +1558,9 @@ body.app-body  {
    else keep Mastodon's own places. */
 @supports (anchor-name: --a) {
     @media (min-width: 1176px) {
+        .layout-single-column [class*="_comp_columns_area__main"] {
+            anchor-name: --tng-main;
+        }
         .app-body.layout-single-column {
             --tng-avatar-size: 128px;
         }
@@ -5360,13 +5148,6 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
         background-repeat: no-repeat;
         background-position: center;
 }
-/* Even vertical rhythm. Two things pulled rows out of step: footerNav adds a
-   grid gap on top of the padding-bottom every row wrapper already carries, so
-   those three sat further apart than the list above; and section headings run
-   32px against the links' 36px. */
-.app-body [class*="_navigation_panel__footerNav"] {
-    gap: 0;
-}
 /* The section's own padding-top lands on top of the padding-bottom every row
    wrapper already carries, so a section sat ~20px from its neighbours against
    the 4px between ordinary rows. Drop it and let the row above set the gap. */
@@ -8657,8 +8438,9 @@ a:is(.active,
    signature line disappears with them. Keyed off the module class rather than
    the 5.0 attribute — the class exists only in 5.0, so this stays inert on
    4.x either way, and it survives upstream renaming the detection attribute
-   (which already happened once mid-rollout). Confirmed against the live DOM:
-   div._feat_discovery_panel_footer_links__root > section > ul > li > a. */
+   (which already happened once mid-rollout). The footer has moved since,
+   from the discovery panel to the navigation panel; the substring matches
+   both (_feat_navigation_panel_footer_links__root on 5.0.0-rc.2). */
 .app-body [class*="_footer_links__root"] {
     color: var(--color-fg-muted);
 }
@@ -9587,13 +9369,10 @@ a:is(.active,
     min-width: 360px;
     max-width: 600px;
 }
-/* The navigation and the search column take their single-column width,
-   320px each, and content columns stop at the single-column 600px. Whatever
-   width is left over centres the deck: auto margins on its outer columns,
-   which, unlike centring the row, keep the left edge reachable once the deck
-   overflows and scrolls sideways. The deck pads only its right end, which
-   would leave it half that padding off centre, out of line with the centred
-   composer; pad the left end the same. */
+/* The navigation takes its single-column width, 320px, and content columns
+   stop at the single-column 600px. The deck pads only its right end; pad the
+   left end the same. (The search column that balanced the auto margin below
+   at the other end is gone in 5.0's new navigation; see the advanced UI.) */
 .layout-multiple-columns [class*="_styles_multi_column__root"] {
     padding-inline-start: var(--multi-column-gap);
 }
@@ -9601,18 +9380,6 @@ a:is(.active,
     flex: 0 0 320px;
     width: 320px;
     margin-inline-start: auto;
-}
-.layout-multiple-columns [class*="_styles_multi_column__discoveryColumn"][class*="_comp_column__root"][class*="_comp_column__root"] {
-    flex: 0 0 320px;
-    width: 320px;
-    min-width: 0;
-    max-width: none;
-    margin-inline-end: auto;
-}
-/* The composer opens in the deck's grid next to the navigation. Give it the
-   single-column width, 600px, centred on the whole screen instead. */
-.layout-multiple-columns [class*="_feat_compose_trigger__root"] {
-    --columns-area-grid-columns: minmax(0, 1fr) minmax(0, 600px) minmax(0, 1fr);
 }
 
 .app-body .switch-to-advanced {
