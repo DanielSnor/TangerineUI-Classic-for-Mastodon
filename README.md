@@ -8,7 +8,7 @@
 
 TangerineUI Classic is a custom theme for Mastodon's Web UI, available in nine variants: 🍊 Tangerine, 🪻 Purple, 🍒 Cherry, 🐠 Lagoon, 🪨 Granite, 🌿 Garden, 🌊 Ocean, 🐦 Bluebird, and 🌻 Sunflower. It is a fork of [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon) by [@matt_birchler](https://mastodon.social/@matt_birchler), which itself continued [**Tangerine UI for Mastodon**](https://github.com/nileane/TangerineUI-for-Mastodon) by [@nileane](https://nileane.fr/@nileane) after the original project [stopped being maintained](https://nileane.fr/@TangerineUI/116776620945959421).
 
-This fork deliberately stays close to the original v2.5.x look and feel — flat surfaces, no motion "personality" — while keeping up with Mastodon 4.6+ compatibility.
+This fork deliberately stays close to the original v2.5.x look and feel — flat surfaces, no motion "personality" — while keeping up with Mastodon 4.6, 4.7 and 5.0.
 
 ## 0. Before we get too far…
 
@@ -104,13 +104,17 @@ Sunflower fields at golden hour: warm gold petals, deep brown centers, and just 
 ### 2.b Features
 
 🧑‍🔬 **Support for the advanced web interface**  
-All variants of TangerineUI Classic support Mastodon's multi-column layout — rearranged to mirror the single-column UI: navigation on the left, content columns in the middle, search & compose on the right, the whole deck centered.
+All variants of TangerineUI Classic support Mastodon's multi-column layout. On 4.x it is rearranged to mirror the single-column UI: navigation on the left, content columns in the middle, search & compose on the right, the whole deck centered. On 5.0 the menu stays on the left and the columns follow it.
   
 <img width="1784" alt="Mastodon's advanced web interface featuring TangerineUI Classic, split diagonally between light and dark mode" src="./art/Screenshots/TangerineUI-advanced.png">  
 
 
-🆕 **Mastodon 5.0 (nightly)**  
-TangerineUI Classic adapts to Mastodon's redesigned web interface, tested on mastodon.social's 5.0 nightly builds, keeping the same flat look and accent colors. In wide windows, the account card and New Post sit in the right column under search, where 4.x kept your account and the compose form.
+🆕 **Mastodon 5.0**  
+TangerineUI Classic supports Mastodon's redesigned web interface with the same flat look and accent colors, and arranges it to suit the space there is:
+
+- **Wide windows** (single column, 1176px and up): your avatar, search, New Post and the composer sit in a column on the right, much where 4.x kept them; the menu on the left starts with Home, Notifications and Messages. This needs a browser with CSS anchor positioning; older ones keep Mastodon's own arrangement.
+- **Narrow windows and the advanced web interface:** there is no room for a right column, so your account, search and New Post lead the menu, followed by the rest. The menu is ordered the same whether it is expanded or collapsed.
+- **Phones:** Mastodon's mobile navigation, in TangerineUI's colors.
   
 <img width="1784" alt="Mastodon 5.0's redesigned web interface featuring TangerineUI Classic, split diagonally between light and dark mode, with the mobile layout on an iPhone" src="./art/Screenshots/TangerineUI-tangerine-m5.png">  
 
@@ -156,7 +160,7 @@ Which theme to use depends on your Mastodon version:
 
 | Mastodon version       | What to use                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **5.0._x_ (nightly)**  | ⚠️ [**Tangerine Neue 3.0 beta**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases) — the upstream fork's beta for the redesigned interface<br>⚠️ [**TangerineUI Classic**](https://github.com/DanielSnor/TangerineUI-Classic-for-Mastodon/releases/latest) — adapts to the redesigned interface and is tested on mastodon.social<br>Nightly builds are not officially supported by either theme[^2] |
+| **5.0._x_**            | ✅ [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest) — the actively evolving upstream fork<br>✅ [**TangerineUI Classic**](https://github.com/DanielSnor/TangerineUI-Classic-for-Mastodon/releases/latest) — this fork, staying close to the original v2.5.x look and feel[^2][^3] |
 | **4.6._x_ – 4.7._x_**  | ✅ [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest) — the actively evolving upstream fork<br>✅ [**TangerineUI Classic**](https://github.com/DanielSnor/TangerineUI-Classic-for-Mastodon/releases/latest) — this fork, staying close to the original v2.5.x look and feel[^2][^3] |
 | **4.5._x_**            | [**Tangerine UI for Mastodon**](https://github.com/nileane/TangerineUI-for-Mastodon) — the original theme; use it until you can upgrade to 4.6+[^3] |
 | **4.3._x_ – 4.4._x_**  | 🚫 Not supported by any version of the theme                                                                                                |

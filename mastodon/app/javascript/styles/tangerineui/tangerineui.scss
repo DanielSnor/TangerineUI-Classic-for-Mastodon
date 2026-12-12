@@ -11,7 +11,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.0c8";
+    --version: "v3.0.1c1";
 
     --variant-name: "Tangerine";
     --variant-emoji: "\1F34A\00A0";
@@ -2117,6 +2117,27 @@ body.app-body  {
    hide it while one of these rows is hovered or focused from the keyboard. */
 .app-body:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:is(:hover, :has(:focus-visible))) [class*="_comp_tooltip__tooltip"] {
     display: none;
+}
+/* Wrapstodon, the annual report (from Tangerine Neue 3.0.1): no focus frame
+   around the whole report, a round close button that stands out against its
+   backdrop, and the theme's divider under the posts inside it. */
+.app-body .modal-root__modal[class*="_feat_annual_report_index__modalWrapper"] {
+    outline: 0;
+}
+.app-body .icon-button[class*="_feat_annual_report_index__closeButton"],
+.app-body .icon-button[class*="_feat_annual_report_index__closeButton"]:is(:active, :focus, :hover) {
+    padding: var(--space-2, 8px);
+    border-radius: 100%;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+}
+@media (width < 540px) {
+    .app-body .icon-button[class*="_feat_annual_report_index__closeButton"] {
+        padding: var(--space-1, 4px);
+    }
+}
+.app-body [class*="_feat_annual_report_index__wrapper"] [class*="_comp_status__root"] {
+    border-bottom-color: var(--color-border-primary);
 }
 /* Home icon */
 .app-body .icon-home {
@@ -5381,11 +5402,13 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
    rocket on the button itself. Its two items carry no identity of their own —
    same item class, same icon class, no per-item hook — so the only thing that
    marks the menu out is being the one two-item card in the post UI. Brittle by
-   nature: a third item, or another two-item menu anywhere, breaks it. Kept
+   nature: a third item, or another two-item action menu anywhere, breaks it.
+   Navigation menus such as the account menu wrap each entry in its own li,
+   which makes every entry a first child, hence the exclusion. Kept
    because the inconsistency is visible and the fallback is merely Mastodon's
    own glyph. Dark artwork, not the accent one, to match the icons beside it. */
 .app-body
-    [class*="_menu__scrollableInnerCard"]:has([class*="_menu__item"]:nth-child(2)):not(:has([class*="_menu__item"]:nth-child(3)))
+    [class*="_menu__scrollableInnerCard"]:has([class*="_menu__item"]:nth-child(2)):not(:has([class*="_menu__item"]:nth-child(3))):not(:has(li))
     [class*="_menu__item"]:first-child
     [class*="_menu__itemIcon"] {
         background-image: var(--icon-boost);
@@ -5394,7 +5417,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
         background-position: center;
 }
 .app-body
-    [class*="_menu__scrollableInnerCard"]:has([class*="_menu__item"]:nth-child(2)):not(:has([class*="_menu__item"]:nth-child(3)))
+    [class*="_menu__scrollableInnerCard"]:has([class*="_menu__item"]:nth-child(2)):not(:has([class*="_menu__item"]:nth-child(3))):not(:has(li))
     [class*="_menu__item"]:first-child
     [class*="_menu__itemIcon"] > path {
         display: none;
