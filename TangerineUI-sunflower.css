@@ -1845,6 +1845,279 @@ body.app-body  {
         }
     }
 }
+/* The collapsed menu where there is no right column to share with: the
+   advanced UI, and the single column below 1176px. The three items the wide
+   layout puts on the right lead the menu instead, in the same order and size
+   (avatar, search, New Post), closed by New Post's own divider; Home,
+   Notifications and Messages follow as in the expanded menu. */
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) {
+    order: -6;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(2) {
+    order: -5;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) {
+    order: -4;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(1) {
+    order: -3;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(4) {
+    order: -2;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(3) {
+    order: -1;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) {
+    padding-bottom: var(--space-half);
+    border: 0;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) + li,
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) + li {
+    padding-top: 0;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(1) {
+    padding-top: var(--space-2);
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"],
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    width: 40px;
+    min-height: 0;
+    height: 40px;
+    margin-inline: auto;
+    padding: 0;
+    background-color: transparent;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__icon"] {
+    width: 40px;
+    height: 40px;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar {
+    width: 40px !important;
+    height: 40px !important;
+    overflow: hidden;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar img {
+    transform: scale(1.04);
+}
+@media (max-width: 1175px) {
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) {
+        order: -6;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(2) {
+        order: -5;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) {
+        order: -4;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(1) {
+        order: -3;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(4) {
+        order: -2;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(3) {
+        order: -1;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) {
+        padding-bottom: var(--space-half);
+        border: 0;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) + li,
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(6) + li {
+        padding-top: 0;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(1) {
+        padding-top: var(--space-2);
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"],
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+        width: 40px;
+        min-height: 0;
+        height: 40px;
+        margin-inline: auto;
+        padding: 0;
+        background-color: transparent;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__icon"] {
+        width: 40px;
+        height: 40px;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar {
+        width: 40px !important;
+        height: 40px !important;
+        overflow: hidden;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(5) [class*="_navigation_link__linkMini"] .account__avatar img {
+        transform: scale(1.04);
+    }
+}
+/* The expanded menu where there is no right column, ordered like the
+   collapsed one: account, search, New Post, a divider, then Home,
+   Notifications, Messages and the rest of the menu, all as ordinary rows.
+   New Post sits outside the icon row in Mastodon's header, so the row and its
+   list are dissolved to order everything as items of the header. The row stays
+   while the inline search is open; the field takes the search button's place. */
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__root"],
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"],
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"][hidden] {
+    display: contents;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_header__logoLockupWrapper"] {
+    order: -10;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(5) {
+    order: -6;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) {
+    order: -5;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(4) {
+    order: -2;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(1) {
+    order: -3;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(3) {
+    order: -1;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__root"] > div {
+    order: -5;
+    margin-block: 2px;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"][hidden] > li:nth-child(2) {
+    display: none;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_header__newPostButton"] {
+    order: -4;
+    flex: none;
+    margin-block: var(--space-2) 0;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(1) {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: var(--border-default);
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li [class*="_navigation_link__linkMini"] {
+    justify-content: flex-start;
+    column-gap: var(--space-2);
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: nowrap;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) [class*="_navigation_link__linkMini"] {
+    height: 40px;
+    box-sizing: border-box;
+    padding-inline: 12px;
+    border: 1px solid var(--color-accent-lines);
+    border-radius: 8px;
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+    font-weight: 500;
+}
+.app-body.layout-multiple-columns nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) .sr-only::after {
+    content: "…";
+}
+@media (max-width: 1175px) {
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__root"],
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"],
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"][hidden] {
+        display: contents;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_header__logoLockupWrapper"] {
+        order: -10;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(5) {
+        order: -6;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) {
+        order: -5;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(4) {
+        order: -2;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(1) {
+        order: -3;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(3) {
+        order: -1;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__root"] > div {
+        order: -5;
+        margin-block: 2px;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"][hidden] > li:nth-child(2) {
+        display: none;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_header__newPostButton"] {
+        order: -4;
+        flex: none;
+        margin-block: var(--space-2) 0;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(1) {
+        margin-top: var(--space-2);
+        padding-top: var(--space-2);
+        border-top: var(--border-default);
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li [class*="_navigation_link__linkMini"] {
+        justify-content: flex-start;
+        column-gap: var(--space-2);
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li .sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+        white-space: nowrap;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) [class*="_navigation_link__linkMini"] {
+        height: 40px;
+        box-sizing: border-box;
+        padding-inline: 12px;
+        border: 1px solid var(--color-accent-lines);
+        border-radius: 8px;
+        background-color: var(--color-accent-bg);
+        color: var(--color-accent);
+        font-weight: 500;
+    }
+    .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) .sr-only::after {
+        content: "…";
+    }
+}
+/* The unread count of the icon row is pinned to the corner of its icon; on
+   the labelled rows it sits centred at the end, as a row's count does. */
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] [class*="_navigation_link__miniBadge"] {
+    position: static;
+    margin-inline-start: auto;
+}
+/* Those rows carry their label now, so the icon row's tooltip only repeats
+   it, and the other rows have none. The tooltip is rendered outside the menu:
+   hide it while one of these rows is hovered or focused from the keyboard. */
+.app-body:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:is(:hover, :has(:focus-visible))) [class*="_comp_tooltip__tooltip"] {
+    display: none;
+}
 /* Home icon */
 .app-body .icon-home {
     background-image: var(--icon-home);
