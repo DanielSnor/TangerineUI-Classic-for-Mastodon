@@ -1571,10 +1571,17 @@ body.app-body  {
                once it scrolls, Safari paints fixed children inside its clip. */
             isolation: auto;
         }
-        /* Search on top, across the column, then the avatar; both leave the icon row.
-           Opening the search replaces the whole row with the field, so the
-           field takes the same place, across the column, and the same anchor
-           name, which New Post hangs from. */
+        /* The avatar on top, the search under it, across the column; both leave
+           the icon row. Opening the search shows the field and hides the row
+           (hidden, not removed, since 5.0.1): keep the row, so the avatar and
+           the menu rows stay, and put the field where its button was. The
+           field takes the same anchor name, which New Post hangs from. */
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"][hidden] {
+            display: flex;
+        }
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"][hidden] > li:nth-child(2) {
+            visibility: hidden;
+        }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__list"] > li:nth-child(2) {
             anchor-name: --tng-search;
             position: fixed;
@@ -1648,7 +1655,6 @@ body.app-body  {
            Mastodon's space under the icon row and under the header was for the
            icons and the full-width button that are gone. */
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] {
-            min-height: 108px;
             margin-block-end: 0;
         }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__root"] {
@@ -1689,7 +1695,7 @@ body.app-body  {
         .app-body.layout-single-column nav[class*="_feat_navigation_panel_collapsed__root"] [class*="_navigation_panel_collapsed__list"] > li:nth-child(3) {
             order: -1;
         }
-        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] > .search {
+        .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] .search {
             anchor-name: --tng-search;
             position: fixed;
             top: calc(20px + var(--tng-avatar-size) + 12px);
@@ -1697,7 +1703,7 @@ body.app-body  {
             right: var(--tng-right);
             margin: 0;
         }
-        .app-body.layout-single-column:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] > .search.active) [class*="_navigation_panel_header__newPostButton"] {
+        .app-body.layout-single-column:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_mini_nav__root"] .search.active) [class*="_navigation_panel_header__newPostButton"] {
             visibility: hidden;
         }
         .app-body.layout-single-column nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_navigation_panel_header__newPostButton"] {
@@ -9360,26 +9366,14 @@ a:is(.active,
    space, 400px) — laid out from the left, so with fewer columns the rest of
    the screen stayed empty on the right. Same treatment as above: content
    columns, the spare one for opened pages included, share the free width
-   equally, at least 360px (5.0's own minimum); the navigation and the search
-   column keep their widths. The class is doubled to outrank Mastodon's rule
-   whatever the stylesheet order. */
+   equally, between 360px (5.0's own minimum) and 600px; the navigation is
+   Mastodon's to place, pinned to the side since 5.0.1. The class is doubled to
+   outrank Mastodon's rule whatever the stylesheet order. */
 .layout-multiple-columns [class*="_comp_column__root"][class*="_comp_column__root"] {
     flex: 1 1 0;
     width: auto;
     min-width: 360px;
     max-width: 600px;
-}
-/* The navigation takes its single-column width, 320px, and content columns
-   stop at the single-column 600px. The deck pads only its right end; pad the
-   left end the same. (The search column that balanced the auto margin below
-   at the other end is gone in 5.0's new navigation; see the advanced UI.) */
-.layout-multiple-columns [class*="_styles_multi_column__root"] {
-    padding-inline-start: var(--multi-column-gap);
-}
-.layout-multiple-columns [class*="_styles_multi_column__navigationWrapper"] {
-    flex: 0 0 320px;
-    width: 320px;
-    margin-inline-start: auto;
 }
 
 .app-body .switch-to-advanced {
@@ -10302,14 +10296,21 @@ a:is(.active,
     border-color: var(--color-accent);
     border-width: 2px;
 }
-/* 5.0 opens the composer as a centred dialog over a dimmed page. The dimming
-   is an element of its own, filled with --color-bg-overlay, which the theme
-   maps to the content background for the sheets and menus that use the token
-   as a surface, so the page vanished behind a white sheet. Give the backdrop
-   Mastodon's own 50% black back; the full-screen composer on a phone keeps
-   its solid page-coloured backdrop. */
+/* 5.0 dims the page with --color-bg-overlay behind the composer dialog,
+   behind bottom sheets (the menus a phone shows from the bottom) and behind
+   the slide-out menu. The theme maps that token to the content background,
+   which it also is for the ALT and GIF labels on media, so those dimmings
+   turned into white sheets over the page. Give them Mastodon's own 50% black
+   back; the full-screen composer on a phone keeps its solid page-coloured
+   backdrop. */
 [class*="_feat_compose_trigger__modalBackground"]:not([class*="_feat_compose_trigger__isMobile"]) {
     background-color: rgb(0 0 0 / .5);
+}
+.app-body [class*="_comp_bottom_sheet__dialog"]::backdrop {
+    --bg: rgb(0 0 0 / .5);
+}
+.app-body [class*="_navigation_panel_mobile_nav__slideOutWrapper"] {
+    background: rgb(0 0 0 / .5);
 }
 /* Mastodon keeps `border-bottom: none` from when the composer was docked at
    the bottom of the screen, which leaves the floating dialog open at the
@@ -10661,6 +10662,13 @@ a:is(.active,
 .app-body [class*="_button__base"] .loading-indicator .circular-progress {
     width: 16px;
     height: 16px;
+    color: inherit;
+}
+/* 5.0's buttons draw their own spinner (Publish while posting), which
+   Mastodon gives the button's text colour; the theme's accent for every
+   .circular-progress outranks that, so on the accent Publish button the
+   spinner disappeared. From Tangerine Neue. */
+.app-body [class*="_button__base"] [class*="_button__loading"] {
     color: inherit;
 }
 
