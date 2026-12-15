@@ -11,7 +11,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.1c1";
+    --version: "v3.0.2c1";
 
     --variant-name: "{{variant-name_12}}";
     --variant-emoji: "\1F{{variant-emoji_13}}\00A0";
@@ -4136,7 +4136,7 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
 }
 .app-body
     :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer)
-    .icon-button.star-icon.active
+    .icon-button.active
     > .icon-star {
         animation: bounce .4s ease-out !important;
 }
@@ -5483,6 +5483,83 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     li[class*="_list_section__root"] ~ li[class*="_list_section__root"]
     [class*="_list_section__title"]::before {
         background-image: var(--icon-hashtag-accent);
+}
+/* The collapsed menu has the same two sections as buttons that open a popover,
+   and they carry no href for the per-destination rules above to key off, so
+   they kept Mastodon's rss and # glyphs while everything beside them was ours.
+   They are the two linkMini buttons that aren't the account button (the one
+   holding the avatar). :has() can't nest, so the avatar is excluded on the li.
+   Same order trick as the expanded headings: the first is Lists, a second one
+   after it is Followed hashtags, which also holds when only one exists. Open
+   state takes the active artwork. The popover's rows follow the expanded menu
+   too: a dot per list, our plus for Create Feed. */
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    > button > [class*="_navigation_link__icon"] {
+        background-image: var(--icon-list-accent);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    > button[aria-expanded="true"] > [class*="_navigation_link__icon"] {
+        background-image: var(--icon-list-accent-active);
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    ~ li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    > button > [class*="_navigation_link__icon"] {
+        background-image: var(--icon-hashtag-accent);
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    ~ li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    > button[aria-expanded="true"] > [class*="_navigation_link__icon"] {
+        background-image: var(--icon-hashtag-accent-active);
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    li:has(> button[class*="_navigation_link__linkMini"]):not(:has(img))
+    > button > [class*="_navigation_link__icon"] > svg {
+        display: none;
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    a[href^="/lists/"]:not([href="/lists/new"]) [class*="_menu__itemIcon"] {
+        background-image: var(--icon-dot-accent);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    a[href="/lists/new"] [class*="_menu__itemIcon"] {
+        background-image: var(--icon-plus-accent);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    a[href^="/lists/"] [class*="_menu__itemIcon"] path {
+        display: none;
+}
+.app-body
+    nav[class*="_navigation_panel_collapsed__root"]
+    a[href^="/tags/"][class*="_menu__item"]::before {
+        content: "";
+        flex: 0 0 auto;
+        width: var(--icon-size, 20px);
+        height: var(--icon-size, 20px);
+        background-image: var(--icon-dot-accent);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
 }
 .app-body [class*="_list_section__toggleIcon"] {
     background-image: var(--icon-down-accent);
@@ -8562,7 +8639,7 @@ a:is(.active,
     .app-body:has(.search__input[value="tangerine ui"])::after {
         animation: none;
     }
-    .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.star-icon.active > .icon-star,
+    .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.active > .icon-star,
     .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.active > .icon-retweet,
     .app-body .status__action-bar .icon-button.bookmark-icon.active > .icon-bookmark,
     .app-body .detailed-status__action-bar .icon-button.bookmark-icon.active > .icon-bookmark {
