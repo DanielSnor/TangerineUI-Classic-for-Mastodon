@@ -11,7 +11,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.2c1";
+    --version: "v3.0.2c2";
 
     --variant-name: "Garden";
     --variant-emoji: "\1F33F\00A0";
@@ -4608,6 +4608,13 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     max-height: 450px;
     min-height: unset;
     width: auto;
+}
+/* 5.0 wraps a lone picture in a box holding its own ratio and a taller cap, so
+   the 450px above shrank the picture but not the box: a gap under it and the
+   hide button beside it. Cap the box the same way, width following height. */
+.app-body [class*="_comp_status_attachments__galleryWrapperAspectForce"]:has(.media-gallery__item.standalone) {
+    max-height: 450px;
+    max-width: calc(450px * (var(--aspect-ratio)));
 }
 .app-body .status--in-thread .more-from-author {
     margin-inline-start: 0;
@@ -10994,9 +11001,16 @@ a:is(.active,
 /* Column titles and dialog headings take focus from script, when a page opens
    or a dialog appears, and show the browser's own blue ring where the rest of
    5.0 uses the accent. From Tangerine Neue. */
-.app-body :is([class*="_comp_column_header__title"], [class*="_comp_modal_shell_redesign__title"]):focus-visible {
+.app-body [class*="_comp_modal_shell_redesign__title"]:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+    border-radius: 8px;
+}
+/* Column titles only get the colour: from 5.0.4 Mastodon hides their ring
+   after a plain page change and draws it for keyboard users alone, and a whole
+   outline here would force it back. :root outranks that upstream rule. */
+:root .app-body [class*="_comp_column_header__title"]:focus-visible {
+    outline-color: var(--color-accent);
     border-radius: 8px;
 }
 
